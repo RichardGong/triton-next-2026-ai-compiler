@@ -1,0 +1,68 @@
+#!/bin/bash
+# Triton 编译中间文件导出环境变量清除脚本
+# 
+# 使用方法：
+#   source unset-triton-dump-env
+#   或者
+#   . unset-triton-dump-env
+#
+# 注意：必须使用 source 或 . 来运行，直接运行无效！
+# 直接运行会在子shell中执行，环境变量清除不会保留到当前shell
+#
+# 这会清除 set-triton-dump-env.sh 设置的环境变量，让程序正常运行
+
+# 检测是否被 source 调用
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    # 直接运行（不在 source 模式下）
+    echo "错误: 此脚本必须使用 'source' 或 '.' 来运行！" >&2
+    echo "" >&2
+    echo "正确的使用方法:" >&2
+    echo "  source unset-triton-dump-env" >&2
+    echo "  或者" >&2
+    echo "  . unset-triton-dump-env" >&2
+    echo "" >&2
+    echo "直接运行无效，因为环境变量清除只在子shell中生效，不会保留到当前shell。" >&2
+    exit 1
+fi
+
+# 清除 PyTorch 编译调试
+unset TORCH_COMPILE_DEBUG
+
+# 清除 Triton 编译设置
+unset TRITON_ALWAYS_COMPILE
+
+# 清除 MLIR 导出设置
+unset MLIR_ENABLE_DUMP
+unset MLIR_DUMP_PATH
+unset LLVM_IR_ENABLE_DUMP
+unset USE_TTGIR_LOC
+
+# 清除 Triton 导出设置
+unset TRITON_DUMP_DIR
+unset TRITON_DUMP_IR
+unset TRITON_DUMP_PTX
+unset TRITON_DUMP_ASM
+unset TRITON_DUMP_CUDA
+
+# 清除 Triton 调试器路径
+unset TRITON_REPRODUCER_PATH
+
+# 清除 NVPTX 导出设置
+unset NVPTX_ENABLE_DUMP
+
+# 清除 Triton 日志级别
+unset TRITON_LOG_LEVEL
+unset TRITON_LOG_VERBOSE
+unset TRITON_LOG_LEVEL_VERBOSE
+unset TRITON_LOG_LEVEL_DEBUG
+unset TRITON_LOG_LEVEL_INFO
+unset TRITON_LOG_LEVEL_WARNING
+unset TRITON_LOG_LEVEL_ERROR
+unset TRITON_LOG_LEVEL_CRITICAL
+
+echo "=========================================="
+echo "Triton 中间文件导出环境变量已清除"
+echo "=========================================="
+echo "所有相关的环境变量已被 unset"
+echo "现在可以正常运行 Triton 程序了"
+echo "=========================================="

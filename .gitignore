@@ -205,3 +205,37 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# CUDA相关文件
+# CUDA编译生成的可执行文件
+cuda/*_tutorial
+cuda/vector_add_tutorial
+cuda/matrix_multiply_tutorial
+# CUDA benchmark日志文件
+cuda/*.log
+cuda/*_results*.log
+# CUDA编译产生的目标文件
+cuda/*.o
+cuda/*.ptx
+cuda/*.cubin
+
+# PyTorch实验输出目录
+pytorch/experiment_outputs/
+pytorch/__pycache__/
+
+# Triton dump 目录（支持动态名称）
+triton/triton-dump*/
+triton/*_*_*/  # 匹配 教程名_时间戳 格式的目录
+triton/__pycache__/
+
+# GPU工具编译产物
+gpu/gpu_info_cuda
+gpu/__pycache__/
+
+# GPU工具生成的文件
+gpu/*.png
+gpu/*.jpg
+gpu/*.pdf
+gpu/roofline_*.png
+gpu/roofline_*.txt
+gpu/roofline_results_*/

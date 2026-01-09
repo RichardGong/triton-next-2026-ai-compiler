@@ -1,0 +1,15 @@
+
+torch>=2.0.0
+graphviz>=0.20.0  # FX Graph可视化
+numpy>=1.21.0
+
+torchvision>=0.15.0  # 某些实验可能需要
+matplotlib>=3.5.0  # 数据可视化
+
+triton>=2.0.0  
+ 
+onnx>=1.14.0
+onnxruntime>=1.15.0
+onnxscript>=0.1.0  # PyTorch 2.x导出ONNX所需
+pydot>=1.4.0  # ONNX图可视化所需
+
