@@ -44,8 +44,24 @@ python3 03-matrix-multiplication-r.py 2>&1 | tee "${LOG_FILE}"
 
 echo ""
 echo "=========================================="
+echo "复制 Triton IR 文件..."
+echo "=========================================="
+
+# 从缓存目录复制 IR 文件
+if [ -f "./copy-triton-ir.sh" ]; then
+    ./copy-triton-ir.sh matmul_kernel "${DUMP_DIR}"
+else
+    echo "⚠️  警告: 未找到 copy-triton-ir.sh 脚本"
+    echo "   请手动从 ~/.triton/cache/ 复制 IR 文件"
+fi
+
+echo ""
+echo "=========================================="
 echo "教程运行完成"
 echo "=========================================="
 echo "输出目录: ${DUMP_DIR}/"
 echo "日志文件: ${LOG_FILE}"
+echo ""
+echo "IR 文件:"
+ls -lh "${DUMP_DIR}"/matmul_kernel.* 2>/dev/null | awk '{print "  " $9 " (" $5 ")"}' || echo "  (未找到 IR 文件)"
 echo "=========================================="

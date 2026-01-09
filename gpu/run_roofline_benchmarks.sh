@@ -42,13 +42,17 @@ echo ""
 
 # 测试配置
 # 格式: "dtype:matrix_size:memory_size:description"
+# 注意: 内存占用计算
+#   - Compute: 3 * matrix_size^2 * dtype_size (3个矩阵: A, B, C)
+#   - Memory: 2 * memory_size * dtype_size (2个tensor: 输入, 输出)
+#   总占用应 < 3GB
 CONFIGS=(
-    "float16:8192::FP16 - 标准配置"
-    "float16:4096::FP16 - 小矩阵"
-    "float16:16384::FP16 - 大矩阵"
-    "float32:8192::FP32 - 标准配置"
-    "float32:4096::FP32 - 小矩阵"
-    "bfloat16:8192::BF16 - 标准配置"
+    "float16:4096:134217728:FP16 - 标准配置"
+    "float16:2048:134217728:FP16 - 小矩阵"
+    "float16:6144:67108864:FP16 - 中矩阵"
+    "float32:2048:67108864:FP32 - 标准配置"
+    "float32:3072:33554432:FP32 - 中矩阵"
+    "bfloat16:4096:134217728:BF16 - 标准配置"
 )
 
 # 计数器

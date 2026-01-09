@@ -9,6 +9,18 @@ echo "=========================================="
 echo "编译 GPU 信息工具 (CUDA 版本)"
 echo "=========================================="
 
+# 显示检测到的 GPU 架构
+if [ -f "./detect_gpu_arch.sh" ]; then
+    echo "检测 GPU 架构..."
+    GPU_ARCH=$(./detect_gpu_arch.sh 2>/dev/null || echo "sm_75")
+    echo "检测到的架构: $GPU_ARCH"
+    echo ""
+else
+    GPU_ARCH="sm_75"
+    echo "警告: 未找到 detect_gpu_arch.sh，使用默认架构: $GPU_ARCH"
+    echo ""
+fi
+
 # 检查 nvcc 是否可用
 if ! command -v nvcc &> /dev/null; then
     echo "错误: 未找到 nvcc 编译器"
@@ -30,7 +42,8 @@ fi
 
 # 编译
 echo "正在编译 gpu_info_cuda.cu..."
-nvcc -O3 -std=c++11 -arch=sm_100 -o gpu_info_cuda gpu_info_cuda.cu
+echo "使用架构: $GPU_ARCH"
+nvcc -O3 -std=c++11 -arch=$GPU_ARCH -o gpu_info_cuda gpu_info_cuda.cu
 
 # 检查编译是否成功
 if [ -f "gpu_info_cuda" ]; then

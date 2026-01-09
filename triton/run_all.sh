@@ -29,6 +29,10 @@ source set-triton-dump-env > /dev/null 2>&1
 DUMP_DIR="${TRITON_DUMP_DIR}"
 LOG_FILE="${DUMP_DIR}/01-vector-add-r.log"
 python3 01-vector-add-r.py 2>&1 | tee "${LOG_FILE}" > /dev/null 2>&1 || python3 01-vector-add-r.py 2>&1 | tee "${LOG_FILE}"
+# 复制 IR 文件
+if [ -f "./copy-triton-ir.sh" ]; then
+    ./copy-triton-ir.sh add_kernel "${DUMP_DIR}" > /dev/null 2>&1
+fi
 echo "✅ 完成，输出目录: ${DUMP_DIR}/"
 echo ""
 
@@ -44,6 +48,10 @@ source set-triton-dump-env > /dev/null 2>&1
 DUMP_DIR="${TRITON_DUMP_DIR}"
 LOG_FILE="${DUMP_DIR}/02-fused-softmax-r.log"
 python3 02-fused-softmax-r.py 2>&1 | tee "${LOG_FILE}" > /dev/null 2>&1 || python3 02-fused-softmax-r.py 2>&1 | tee "${LOG_FILE}"
+# 复制 IR 文件
+if [ -f "./copy-triton-ir.sh" ]; then
+    ./copy-triton-ir.sh softmax_kernel "${DUMP_DIR}" > /dev/null 2>&1
+fi
 echo "✅ 完成，输出目录: ${DUMP_DIR}/"
 echo ""
 
@@ -59,6 +67,10 @@ source set-triton-dump-env > /dev/null 2>&1
 DUMP_DIR="${TRITON_DUMP_DIR}"
 LOG_FILE="${DUMP_DIR}/03-matrix-multiplication-r.log"
 python3 03-matrix-multiplication-r.py 2>&1 | tee "${LOG_FILE}" > /dev/null 2>&1 || python3 03-matrix-multiplication-r.py 2>&1 | tee "${LOG_FILE}"
+# 复制 IR 文件
+if [ -f "./copy-triton-ir.sh" ]; then
+    ./copy-triton-ir.sh matmul_kernel "${DUMP_DIR}" > /dev/null 2>&1
+fi
 echo "✅ 完成，输出目录: ${DUMP_DIR}/"
 echo ""
 

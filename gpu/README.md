@@ -92,10 +92,25 @@ make
 make gpu_info_cuda
 ```
 
-**方式3: 直接使用 nvcc**
+**方式3: 直接使用 nvcc（需要手动指定架构）**
 ```bash
-nvcc -O3 -std=c++11 -arch=sm_100 -o gpu_info_cuda gpu_info_cuda.cu
+# 注意：现在推荐使用 make 或 build_gpu_info.sh，它们会自动检测 GPU 架构
+nvcc -O3 -std=c++11 -arch=sm_75 -o gpu_info_cuda gpu_info_cuda.cu
 ```
+
+**自动检测 GPU 架构（推荐）**
+
+Makefile 和构建脚本现在会自动检测当前 GPU 的架构并设置正确的编译参数：
+
+```bash
+# 查看检测到的 GPU 架构
+make show-arch
+
+# 正常编译即可，会自动使用正确的架构
+make
+```
+
+支持的架构会自动检测：Pascal (6.0/6.1)、Volta (7.0)、Turing (7.5)、Ampere (8.0/8.6)、Ada (8.9/9.0)、Blackwell (10.0+)
 
 ### 运行
 

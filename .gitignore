@@ -218,6 +218,7 @@ cuda/*_results*.log
 cuda/*.o
 cuda/*.ptx
 cuda/*.cubin
+cuda/assembly_*
 
 # PyTorch实验输出目录
 pytorch/experiment_outputs/
@@ -226,6 +227,9 @@ pytorch/__pycache__/
 # Triton dump 目录（支持动态名称）
 triton/triton-dump*/
 triton/*_*_*/  # 匹配 教程名_时间戳 格式的目录
+triton/matmul_*/
+triton/softmax_*/
+triton/vector-add_*/
 triton/__pycache__/
 
 # GPU工具编译产物
@@ -239,3 +243,5 @@ gpu/*.pdf
 gpu/roofline_*.png
 gpu/roofline_*.txt
 gpu/roofline_results_*/
+
+docs/

@@ -67,6 +67,9 @@ def run_lab1(output_dir: Path):
     # 运行 Inductor
     print("\n--- Step 3: Inductor 编译 ---")
     run_inductor_compilation(model, (x,), output_dir, "lab1", experiment_subdir="lab1")
+    inductor_dir = output_dir / "lab1" / "inductor"
+    if inductor_dir.exists():
+        print(f"  💡 详细文件列表请查看: {inductor_dir}/lab1_files.txt")
     
     # 性能测试
     print("\n--- Step 4: 性能测试 ---")
@@ -82,6 +85,8 @@ def run_lab1(output_dir: Path):
     print(f"  总 kernel 数: {kernel_count['total']}")
     print(f"  Pointwise: {kernel_count['pointwise']}")
     print(f"  Reduction: {kernel_count['reduction']}")
+    print(f"  Persistent Reduction: {kernel_count['persistent_reduction']}")
+    print(f"  Extern: {kernel_count['extern']}")
     
     results = {
         "dynamo_nodes": len(list(dynamo_gm.graph.nodes)) if dynamo_gm else 0,
@@ -156,6 +161,9 @@ def run_lab2(output_dir: Path):
     
     print("\n--- Step 2: Inductor 编译 ---")
     run_inductor_compilation(model_barrier, (x,), output_dir, "lab2_barrier", experiment_subdir="lab2_barrier")
+    inductor_dir_barrier = output_dir / "lab2_barrier" / "inductor"
+    if inductor_dir_barrier.exists():
+        print(f"  💡 详细文件列表请查看: {inductor_dir_barrier}/lab2_barrier_files.txt")
     
     print("\n--- Step 3: 性能测试 ---")
     compiled_barrier = torch.compile(model_barrier, backend="inductor")
@@ -165,7 +173,13 @@ def run_lab2(output_dir: Path):
     kernel_count_barrier = count_inductor_kernels(inductor_dir_barrier)
     
     print(f"  平均运行时间: {perf_barrier['avg_time_ms']:.4f} ms")
-    print(f"  Kernel 数量: {kernel_count_barrier['total']}")
+    print(f"  吞吐量: {perf_barrier['throughput']:.2f} ops/s")
+    print(f"\n--- Kernel 统计 ---")
+    print(f"  总 kernel 数: {kernel_count_barrier['total']}")
+    print(f"  Pointwise: {kernel_count_barrier['pointwise']}")
+    print(f"  Reduction: {kernel_count_barrier['reduction']}")
+    print(f"  Persistent Reduction: {kernel_count_barrier['persistent_reduction']}")
+    print(f"  Extern: {kernel_count_barrier['extern']}")
     
     # 修复版本
     print("\n--- 修复版本：移除 item() ---")
@@ -176,6 +190,9 @@ def run_lab2(output_dir: Path):
     
     print("\n--- Step 2: Inductor 编译 ---")
     run_inductor_compilation(model_fixed, (x,), output_dir, "lab2_fixed", experiment_subdir="lab2_fixed")
+    inductor_dir_fixed = output_dir / "lab2_fixed" / "inductor"
+    if inductor_dir_fixed.exists():
+        print(f"  💡 详细文件列表请查看: {inductor_dir_fixed}/lab2_fixed_files.txt")
     
     print("\n--- Step 3: 性能测试 ---")
     compiled_fixed = torch.compile(model_fixed, backend="inductor")
@@ -185,7 +202,13 @@ def run_lab2(output_dir: Path):
     kernel_count_fixed = count_inductor_kernels(inductor_dir_fixed)
     
     print(f"  平均运行时间: {perf_fixed['avg_time_ms']:.4f} ms")
-    print(f"  Kernel 数量: {kernel_count_fixed['total']}")
+    print(f"  吞吐量: {perf_fixed['throughput']:.2f} ops/s")
+    print(f"\n--- Kernel 统计 ---")
+    print(f"  总 kernel 数: {kernel_count_fixed['total']}")
+    print(f"  Pointwise: {kernel_count_fixed['pointwise']}")
+    print(f"  Reduction: {kernel_count_fixed['reduction']}")
+    print(f"  Persistent Reduction: {kernel_count_fixed['persistent_reduction']}")
+    print(f"  Extern: {kernel_count_fixed['extern']}")
     
     # 对比
     print("\n--- 对比结果 ---")
@@ -275,6 +298,9 @@ def run_lab3(output_dir: Path):
     
     print("\n--- Step 2: Inductor 编译 ---")
     run_inductor_compilation(model_barrier, (x,), output_dir, "lab3_barrier", experiment_subdir="lab3_barrier")
+    inductor_dir_barrier = output_dir / "lab3_barrier" / "inductor"
+    if inductor_dir_barrier.exists():
+        print(f"  💡 详细文件列表请查看: {inductor_dir_barrier}/lab3_barrier_files.txt")
     
     print("\n--- Step 3: 性能测试 ---")
     compiled_barrier = torch.compile(model_barrier, backend="inductor")
@@ -284,7 +310,13 @@ def run_lab3(output_dir: Path):
     kernel_count_barrier = count_inductor_kernels(inductor_dir_barrier)
     
     print(f"  平均运行时间: {perf_barrier['avg_time_ms']:.4f} ms")
-    print(f"  Kernel 数量: {kernel_count_barrier['total']}")
+    print(f"  吞吐量: {perf_barrier['throughput']:.2f} ops/s")
+    print(f"\n--- Kernel 统计 ---")
+    print(f"  总 kernel 数: {kernel_count_barrier['total']}")
+    print(f"  Pointwise: {kernel_count_barrier['pointwise']}")
+    print(f"  Reduction: {kernel_count_barrier['reduction']}")
+    print(f"  Persistent Reduction: {kernel_count_barrier['persistent_reduction']}")
+    print(f"  Extern: {kernel_count_barrier['extern']}")
     
     # 修复版本
     print("\n--- 修复版本：移除 graph_break() ---")
@@ -295,6 +327,9 @@ def run_lab3(output_dir: Path):
     
     print("\n--- Step 2: Inductor 编译 ---")
     run_inductor_compilation(model_fixed, (x,), output_dir, "lab3_fixed", experiment_subdir="lab3_fixed")
+    inductor_dir_fixed = output_dir / "lab3_fixed" / "inductor"
+    if inductor_dir_fixed.exists():
+        print(f"  💡 详细文件列表请查看: {inductor_dir_fixed}/lab3_fixed_files.txt")
     
     print("\n--- Step 3: 性能测试 ---")
     compiled_fixed = torch.compile(model_fixed, backend="inductor")
@@ -304,7 +339,13 @@ def run_lab3(output_dir: Path):
     kernel_count_fixed = count_inductor_kernels(inductor_dir_fixed)
     
     print(f"  平均运行时间: {perf_fixed['avg_time_ms']:.4f} ms")
-    print(f"  Kernel 数量: {kernel_count_fixed['total']}")
+    print(f"  吞吐量: {perf_fixed['throughput']:.2f} ops/s")
+    print(f"\n--- Kernel 统计 ---")
+    print(f"  总 kernel 数: {kernel_count_fixed['total']}")
+    print(f"  Pointwise: {kernel_count_fixed['pointwise']}")
+    print(f"  Reduction: {kernel_count_fixed['reduction']}")
+    print(f"  Persistent Reduction: {kernel_count_fixed['persistent_reduction']}")
+    print(f"  Extern: {kernel_count_fixed['extern']}")
     
     # 对比
     print("\n--- 对比结果 ---")
@@ -397,6 +438,9 @@ def run_lab4(output_dir: Path):
     
     print("\n--- Step 2: Inductor 编译 ---")
     run_inductor_compilation(model_barrier, (x,), output_dir, "lab4_barrier", experiment_subdir="lab4_barrier")
+    inductor_dir_barrier = output_dir / "lab4_barrier" / "inductor"
+    if inductor_dir_barrier.exists():
+        print(f"  💡 详细文件列表请查看: {inductor_dir_barrier}/lab4_barrier_files.txt")
     
     print("\n--- Step 3: 性能测试 ---")
     compiled_barrier = torch.compile(model_barrier, backend="inductor")
@@ -406,7 +450,13 @@ def run_lab4(output_dir: Path):
     kernel_count_barrier = count_inductor_kernels(inductor_dir_barrier)
     
     print(f"  平均运行时间: {perf_barrier['avg_time_ms']:.4f} ms")
-    print(f"  Kernel 数量: {kernel_count_barrier['total']}")
+    print(f"  吞吐量: {perf_barrier['throughput']:.2f} ops/s")
+    print(f"\n--- Kernel 统计 ---")
+    print(f"  总 kernel 数: {kernel_count_barrier['total']}")
+    print(f"  Pointwise: {kernel_count_barrier['pointwise']}")
+    print(f"  Reduction: {kernel_count_barrier['reduction']}")
+    print(f"  Persistent Reduction: {kernel_count_barrier['persistent_reduction']}")
+    print(f"  Extern: {kernel_count_barrier['extern']}")
     
     # 修复版本
     print("\n--- 修复版本：移除 transpose() + clone() ---")
@@ -417,6 +467,9 @@ def run_lab4(output_dir: Path):
     
     print("\n--- Step 2: Inductor 编译 ---")
     run_inductor_compilation(model_fixed, (x,), output_dir, "lab4_fixed", experiment_subdir="lab4_fixed")
+    inductor_dir_fixed = output_dir / "lab4_fixed" / "inductor"
+    if inductor_dir_fixed.exists():
+        print(f"  💡 详细文件列表请查看: {inductor_dir_fixed}/lab4_fixed_files.txt")
     
     print("\n--- Step 3: 性能测试 ---")
     compiled_fixed = torch.compile(model_fixed, backend="inductor")
@@ -426,7 +479,13 @@ def run_lab4(output_dir: Path):
     kernel_count_fixed = count_inductor_kernels(inductor_dir_fixed)
     
     print(f"  平均运行时间: {perf_fixed['avg_time_ms']:.4f} ms")
-    print(f"  Kernel 数量: {kernel_count_fixed['total']}")
+    print(f"  吞吐量: {perf_fixed['throughput']:.2f} ops/s")
+    print(f"\n--- Kernel 统计 ---")
+    print(f"  总 kernel 数: {kernel_count_fixed['total']}")
+    print(f"  Pointwise: {kernel_count_fixed['pointwise']}")
+    print(f"  Reduction: {kernel_count_fixed['reduction']}")
+    print(f"  Persistent Reduction: {kernel_count_fixed['persistent_reduction']}")
+    print(f"  Extern: {kernel_count_fixed['extern']}")
     
     # 对比
     print("\n--- 对比结果 ---")

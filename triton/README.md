@@ -86,15 +86,26 @@ python 02-fused-softmax-r.py
 - 时间戳格式：`YYYYMMDD_HHMMSS`
 - 中间文件会导出到该目录：
   - 日志文件（包含 IR 信息）: `{目录}/*.log`
+  - IR 文件（TTIR/TTGIR）: `{目录}/*.ttir`, `{目录}/*.ttgir`（使用便捷脚本会自动复制）
+  - 其他编译产物: `{目录}/*.ptx`, `{目录}/*.cubin`, `{目录}/*.llir` 等（使用便捷脚本会自动复制）
   - MLIR 文件: `{目录}/mlir/`
   - Reproducer: `{目录}/reproducer/`
 
-**注意：**
-- 在 Triton 3.5.1 中，`TRITON_DUMP_IR=1` 会将 IR 信息输出到标准输出（日志）中，而不是生成独立的 `.ttir` 文件。这是正常行为。
-- 要查看 IR 信息，可以查看日志文件或使用 grep 过滤：
+**重要说明：**
+- Triton 实际上将 IR 文件（`.ttir`, `.ttgir`）保存在 `~/.triton/cache/<hash>/` 目录中，而不是直接保存在 `TRITON_DUMP_DIR` 中
+- 便捷脚本（`run_*.sh`）会自动从缓存目录复制 IR 文件到 dump 目录
+- 如果手动运行，可以使用 `copy-triton-ir.sh` 脚本复制 IR 文件：
   ```bash
-  grep -i 'ttir\|ptx\|module' vector-add_20260109_105630/*.log
+  ./copy-triton-ir.sh add_kernel vector-add_20260109_105630
+  ./copy-triton-ir.sh softmax_kernel softmax_20260109_105645
+  ./copy-triton-ir.sh matmul_kernel matmul_20260109_105700
   ```
+- 要查看 IR 信息，可以：
+  - 查看 dump 目录中的 `.ttir` 和 `.ttgir` 文件（如果已复制）
+  - 查看日志文件或使用 grep 过滤：
+    ```bash
+    grep -i 'ttir\|ptx\|module' vector-add_20260109_105630/*.log
+    ```
 
 # 清除环境变量，恢复正常运行（也必须使用 source）
 source unset-triton-dump-env
@@ -137,11 +148,12 @@ source unset-triton-dump-env
 - `03-matrix-multiplication-r.py`: 矩阵乘法教程
 
 ### 便捷脚本
-- `run_vector_add.sh`: 运行向量加法教程（自动设置环境变量）
-- `run_softmax.sh`: 运行 Softmax 教程（自动设置环境变量）
-- `run_matmul.sh`: 运行矩阵乘法教程（自动设置环境变量）
-- `run_all.sh`: 依次运行所有教程
+- `run_vector_add.sh`: 运行向量加法教程（自动设置环境变量，自动复制 IR 文件）
+- `run_softmax.sh`: 运行 Softmax 教程（自动设置环境变量，自动复制 IR 文件）
+- `run_matmul.sh`: 运行矩阵乘法教程（自动设置环境变量，自动复制 IR 文件）
+- `run_all.sh`: 依次运行所有教程（自动复制 IR 文件）
 - `clean_dumps.sh`: 清理所有 dump 目录
+- `copy-triton-ir.sh`: 从 Triton 缓存目录复制 IR 文件到 dump 目录
 
 ### 环境变量脚本
 - `set-triton-dump-env`: 启用中间文件导出的环境变量脚本（需用 `source` 运行）

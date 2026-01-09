@@ -111,23 +111,112 @@ make run-matrix-large    # 1024x1024
 
 ## 编译配置
 
-如果遇到 "unsupported toolchain" 错误，请修改 `Makefile` 中的 `NVCC_FLAGS`：
+**自动检测 GPU 架构（推荐）**
+
+Makefile 现在会自动检测当前 GPU 的架构并设置正确的编译参数。无需手动配置！
+
+```bash
+# 查看检测到的 GPU 架构
+make show-arch
+
+# 正常编译即可，会自动使用正确的架构
+make
+```
+
+**手动配置（如果需要）**
+
+如果自动检测失败或需要手动指定，可以修改 `Makefile` 中的 `GPU_ARCH` 变量：
 
 ```makefile
-# 根据你的GPU架构修改 -arch 参数
-# sm_75: Turing (Quadro T1000)
-# sm_80: Ampere
-# sm_86: Ampere (RTX 30系列)
-# sm_89: Ada Lovelace
-# sm_100: Hopper/Blackwell (需要更新的驱动)
-
-NVCC_FLAGS = -O3 -std=c++11 -arch=sm_75  # 例如：Turing架构
+# 手动设置架构（覆盖自动检测）
+GPU_ARCH := sm_75  # 例如：Turing架构
 ```
+
+支持的架构：
+- `sm_60`: Pascal (6.0)
+- `sm_61`: Pascal (6.1)
+- `sm_70`: Volta (7.0)
+- `sm_75`: Turing (7.5) - Quadro T1000, RTX 20系列
+- `sm_80`: Ampere (8.0) - RTX 30系列, A100
+- `sm_86`: Ampere (8.6) - RTX 30系列笔记本
+- `sm_89`: Ada Lovelace (8.9) - RTX 40系列
+- `sm_90`: Ada Lovelace (9.0)
+- `sm_100`: Hopper/Blackwell (10.0+) - RTX 50系列, 需要 CUDA 13.1+
 
 ### 查看GPU计算能力
 
 ```bash
+# 使用 nvidia-smi
 nvidia-smi --query-gpu=compute_cap --format=csv
+
+# 或使用自动检测脚本
+./detect_gpu_arch.sh
+```
+
+## 提取汇编代码（PTX 和 SASS）
+
+### 什么是 PTX 和 SASS？
+
+- **PTX (Parallel Thread Execution)**: CUDA 的虚拟汇编代码，是中间表示，可以在不同 GPU 架构上运行
+- **SASS (Streaming ASSembler)**: GPU 的实际机器码，针对特定 GPU 架构优化
+
+### 生成 PTX 文件
+
+```bash
+# 编译并生成 PTX 文件（同时生成可执行文件）
+make build-with-ptx
+
+# 或单独生成 PTX
+make vector_add_tutorial.ptx
+make matrix_multiply_tutorial.ptx
+```
+
+生成的 PTX 文件：
+- `vector_add_tutorial.ptx` - 向量加法的 PTX 代码
+- `matrix_multiply_tutorial.ptx` - 矩阵乘法的 PTX 代码
+
+### 提取 SASS 汇编
+
+```bash
+# 从可执行文件提取 SASS（需要 cuobjdump）
+
+# 方法1: 使用 Makefile（推荐）
+make extract-asm              # 提取所有程序的汇编
+make extract-asm-vector       # 只提取向量加法的汇编
+make extract-asm-matrix       # 只提取矩阵乘法的汇编
+
+# 方法2: 使用脚本
+./extract_assembly.sh                    # 不带参数：提取所有 tutorial 的汇编
+./extract_assembly.sh vector_add_tutorial      # 提取指定程序的汇编
+./extract_assembly.sh matrix_multiply_tutorial  # 提取指定程序的汇编
+```
+
+提取的汇编代码会保存在 `assembly_*` 目录中，包含：
+- `.ptx` - PTX 虚拟汇编（如果可执行文件中包含）
+- `.sass` - SASS 实际汇编
+- `.elf` - ELF 信息
+- `_cubin_list.txt` - 嵌入的 cubin 文件列表
+
+### 生成 cubin 文件（可选）
+
+```bash
+# 编译并生成 cubin 文件
+make build-with-cubin
+```
+
+cubin 文件是二进制格式，可以使用 `cuobjdump` 进一步分析。
+
+### 查看汇编代码
+
+```bash
+# 查看 PTX
+cat vector_add_tutorial.ptx
+
+# 查看 SASS
+cat assembly_vector_add_tutorial_*/vector_add_tutorial.sass
+
+# 或使用 less 分页查看
+less assembly_vector_add_tutorial_*/vector_add_tutorial.sass
 ```
 
 ## 便捷脚本

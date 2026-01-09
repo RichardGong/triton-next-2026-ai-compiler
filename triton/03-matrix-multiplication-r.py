@@ -157,10 +157,10 @@ CONFIG_ORIGINAL = {
     'benchmark_range': [128 * i for i in range(2, 25)],  # 基准测试范围（最大约 3K，降低以节省内存）
 }
 
-# Quadro T1000 配置（限制显存使用在 3GB 以内）
+# Quadro T1000 配置（限制显存使用在 3GB 以内，优化运行时间）
 CONFIG_T1000 = {
-    'test_shape': (256, 256),  # 较小的测试矩阵形状
-    'benchmark_range': [128 * i for i in range(2, 13)],  # 较小的基准测试范围（最大约 1.5K，降低以节省内存）
+    'test_shape': (128, 128),  # 更小的测试矩阵形状，加快测试速度
+    'benchmark_range': [128 * i for i in range(2, 9)],  # 更小的基准测试范围（最大约 1K，减少测试点以加快速度）
 }
 
 # 导入 GPU 信息模块

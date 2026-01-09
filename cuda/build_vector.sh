@@ -10,6 +10,11 @@ echo "Building Vector Add Tutorial"
 echo "=========================================="
 echo ""
 
+# 显示检测到的 GPU 架构
+echo "Detecting GPU architecture..."
+make show-arch
+echo ""
+
 # 清理之前的构建
 echo "Cleaning previous build..."
 rm -f vector_add_tutorial
